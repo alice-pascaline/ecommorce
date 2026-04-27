@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartShop — Modern Online Store</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .hero-landing {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      padding: 56px;
+      background: linear-gradient(135deg, var(--primary) 0%, #0284c7 45%, #0c4a6e 100%);
+      border-radius: var(--radius-xl);
+      margin-bottom: 42px;
+      position: relative;
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .hero-landing::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.12), transparent 28%);
+      pointer-events: none;
+    }
+
+    .hero-landing::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      left: 10%;
+      width: 260px;
+      height: 260px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 540px;
+    }
+
+    .hero-landing h1 {
+      font-size: clamp(2.8rem, 4vw, 4.2rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+      line-height: 1.02;
+    }
+
+    .hero-landing h1 span { color: var(--secondary); }
+
+    .hero-landing p {
+      color: rgba(255,255,255,0.92);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .hero-action-pill {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.92);
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 28px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      min-height: 420px;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -24%;
+      right: -14%;
+      width: 240px;
+      height: 240px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+
+    .hero-image {
+      width: 100%;
+      min-height: 340px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.82));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-900);
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 24px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35);
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-price {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .hero-badge {
+      background: rgba(255,255,255,0.22);
+      color: rgba(255,255,255,0.98);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .featured-section {
+      margin-top: 44px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      font-size: 1.74rem;
+      font-weight: 800;
+      color: var(--gray-900);
+    }
+
+    .section-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .featured-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      border: 1px solid transparent;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .featured-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(14,165,233,0.18);
+    }
+
+    .featured-img {
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+      border-radius: var(--radius-lg);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    .product-label {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--secondary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.75rem;
+    }
+
+    .product-name {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .product-note {
+      color: var(--gray-600);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      flex-grow: 1;
+    }
+
+    @media (max-width: 980px) {
+      .hero-landing { grid-template-columns: 1fr; padding: 38px 24px; }
+      .hero-landing h1 { font-size: 2.8rem; }
+      .hero-card { margin: 0 auto; max-width: 560px; }
+      .featured-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .featured-grid { grid-template-columns: 1fr; }
+      .hero-landing { padding: 28px 18px; }
+      .hero-actions { justify-content: flex-start; }
+      .hero-landing::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div id="nav-user-area"></div>
+    <a class="navbar-logo" href="index.html">Smart<span>Shop</span></a>
+    <div class="navbar-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="pages/customer.html">Shop</a>
+      <a href="pages/login.html">Login</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section class="hero-landing">
+      <div class="hero-content">
+        <p class="hero-action-pill">Modern ecommerce</p>
+        <h1>Launch a polished storefront for your shop</h1>
+        <p>SmartShop blends clean product presentation with a professional layout, so visitors feel confident and ready to buy.</p>
+
+        <div class="hero-actions">
+          <a href="pages/login.html" class="btn btn-blue">Sign In</a>
+          <a href="pages/register.html" class="btn btn-secondary">Create Account</a>
+          <span class="hero-action-pill">Ready in minutes</span>
+        </div>
+
+        <div class="hero-actions" style="margin-top: 18px; gap: 12px;">
+          <span class="hero-action-pill">Featured products</span>
+          <span class="hero-action-pill">Simple navigation</span>
+          <span class="hero-action-pill">Clean design</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-image">Best Seller</div>
+        <div class="hero-card-footer">
+          <div>
+            <div class="product-name" style="color: var(--white); margin-bottom: 6px;">Signature Jacket</div>
+            <div class="product-note" style="color: rgba(255,255,255,0.82);">Premium build, lightweight feel, and sharp street-ready style.</div>
+          </div>
+          <span class="hero-price">$79.99</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-section">
+      <div class="section-header">
+        <div class="section-title">Featured collections</div>
+        <a class="section-link" href="pages/customer.html">Browse all products</a>
+      </div>
+      <div class="featured-grid">
+        <article class="featured-card">
+          <div class="featured-img">Pants</div>
+          <span class="product-label">Top pick</span>
+          <div class="product-name">Sport Pants</div>
+          <div class="product-price">$59.00</div>
+          <div class="product-note">Soft stretch fabric with a tailored look for daily comfort.</div>
+        </article>
+        <article class="featured-card">
+          <div class="featured-img">Bag</div>
+          <span class="product-label">Editor’s choice</span>
+          <div class="product-name">City Backpack</div>
+          <div class="product-price">$44.00</div>
+          <div class="product-note">Organized carry space with a sleek, modern finish.</div>
+        </article>
+        <article class="featured-card">
+          <div class="featured-img">Shoes</div>
+          <span class="product-label">Limited</span>
+          <div class="product-name">Urban Sneakers</div>
+          <div class="product-price">$68.00</div>
+          <div class="product-note">Everyday runner with standout comfort and clean styling.</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">Smart<span>Shop</span></div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="pages/login.html">Login</a>
+      <a href="pages/register.html">Register</a>
+    </div>
+    <p>Your modern online shopping destination</p>
+    <div class="footer-credit">
+      Built with modern web technologies
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script>
+    updateNavbar();
+
+    // If user is logged in, update hero buttons to go to their dashboard
+    (function() {
+      var type = getUserType();
+      var btnWrap = document.getElementById('hero-btns');
+      if (!type || !getToken()) return;
+      var depth = 'pages/';
+      var href = depth + (type === 'customer' ? 'customer.html' : (type === 'seller' ? 'seller.html' : 'dashboard.html'));
+      btnWrap.innerHTML = '<a href="' + href + '" class="btn btn-blue">Go to Dashboard</a>';
+    })();
+  </script>
+</body>
+</html>
+
